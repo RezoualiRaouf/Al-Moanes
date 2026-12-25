@@ -473,7 +473,7 @@ html[dir="rtl"] .contact__description {
 }
 
 /* Hide sidebar on mobile */
-@media (max-width: 767px) {
+@media (max-width: 768px) {
   #sideBar {
     transform: translateX(-100%);
   }

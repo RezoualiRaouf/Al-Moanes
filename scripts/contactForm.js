@@ -230,26 +230,28 @@ const UI = {
 };
 
 const FormHandler = {
-  init() {
-    // Validate configuration first
-    if (!validateConfig()) {
-      UI.showConfigError();
-      return;
+  emailReady: false,
+
+  // EmailJS comes from a CDN, so it can be missing (e.g. blocked by an ad blocker)
+  initEmailJS() {
+    if (!validateConfig() || typeof emailjs === "undefined") {
+      console.error("Contact form: EmailJS is not configured or did not load");
+      return false;
     }
 
-    // Check if emailjs is available
-    if (typeof emailjs === "undefined") {
-      UI.showConfigError();
-      return;
-    }
-
-    // Initialize EmailJS
     try {
       emailjs.init(CONFIG.EMAILJS_PUBLIC_KEY);
+      return true;
     } catch (error) {
-      UI.showConfigError();
-      return;
+      console.error("Contact form: EmailJS failed to initialize:", error);
+      return false;
     }
+  },
+
+  init() {
+    // The form must be wired up even without EmailJS, otherwise the browser
+    // submits it natively instead of showing an error
+    this.emailReady = this.initEmailJS();
 
     // Set up form event listener
     const form = document.getElementById("contactForm");
@@ -327,6 +329,10 @@ const FormHandler = {
     else UI.setSubmitButtonState(true, "Sending...");
 
     try {
+      if (!this.emailReady) {
+        throw new Error("EmailJS is not available");
+      }
+
       const response = await emailjs.sendForm(
         CONFIG.EMAILJS_SERVICE_ID,
         CONFIG.EMAILJS_TEMPLATE_ID,
@@ -425,53 +431,49 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 
-// API Credits footer
+// Footer dropdowns (similar websites, API credits)
 document.addEventListener("DOMContentLoaded", function () {
-  const apiToggle = document.getElementById("apiCreditsToggle");
-  const apiCredits = document.getElementById("apiCredits");
+  const containers = document.querySelectorAll(".footer__api-container");
 
   function isMobile() {
     return window.innerWidth <= 768;
   }
 
-  if (apiToggle && apiCredits) {
-    apiToggle.addEventListener("click", function (e) {
-      if (isMobile()) {
-        e.preventDefault();
-
-        apiToggle.classList.toggle("active");
-        apiCredits.classList.toggle("show");
-
-        const isExpanded = apiCredits.classList.contains("show");
-        apiToggle.setAttribute("aria-expanded", isExpanded);
-      }
-    });
-
-    // Set initial aria-expanded attribute
-    apiToggle.setAttribute("aria-expanded", "false");
-    document.addEventListener("click", function (e) {
-      if (isMobile() && apiToggle && apiCredits) {
-        // If clicking outside the toggle and credits area
-        const apiContainer = apiToggle.closest(".footer__api-container");
-        if (apiContainer && !apiContainer.contains(e.target)) {
-          apiToggle.classList.remove("active");
-          apiCredits.classList.remove("show");
-          apiToggle.setAttribute("aria-expanded", "false");
-        }
-      }
-    });
-
-    let resizeTimer;
-    window.addEventListener("resize", function () {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function () {
-        if (!isMobile()) {
-          // Switching to desktop
-          apiToggle.classList.remove("active");
-          apiCredits.classList.remove("show");
-          apiToggle.setAttribute("aria-expanded", "false");
-        }
-      }, 250);
-    });
+  function setOpen(container, open) {
+    const toggle = container.querySelector(".footer__api-toggle");
+    const credits = container.querySelector(".footer__api-credits");
+    toggle.classList.toggle("active", open);
+    credits.classList.toggle("show", open);
+    toggle.setAttribute("aria-expanded", String(open));
   }
+
+  containers.forEach((container) => {
+    const toggle = container.querySelector(".footer__api-toggle");
+    setOpen(container, false);
+
+    toggle.addEventListener("click", function () {
+      if (isMobile()) {
+        setOpen(container, toggle.getAttribute("aria-expanded") !== "true");
+      }
+    });
+  });
+
+  // Close when tapping outside
+  document.addEventListener("click", function (e) {
+    if (!isMobile()) return;
+    containers.forEach((container) => {
+      if (!container.contains(e.target)) setOpen(container, false);
+    });
+  });
+
+  // Desktop opens these on hover, so reset them when leaving mobile
+  let resizeTimer;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      if (!isMobile()) {
+        containers.forEach((container) => setOpen(container, false));
+      }
+    }, 250);
+  });
 });
