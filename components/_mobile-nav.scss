@@ -228,8 +228,8 @@ html[dir="rtl"] .language-panel-option::after {
 }
 
 .mobile-nav__list li {
-  flex: 0 0 20%;
-  min-width: 20%;
+  flex: 1 1 0; // Share the width so every item stays visible
+  min-width: 0;
 }
 
 .mobile-nav__item {
@@ -247,6 +247,7 @@ html[dir="rtl"] .language-panel-option::after {
   font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   width: 100%;
+  box-sizing: border-box;
   position: relative;
 }
 
@@ -519,5 +520,12 @@ html[dir="rtl"] .mobile-menu-panel {
   .mobile-nav__item img {
     width: 1.25rem;
     height: 1.25rem;
+  }
+}
+
+// Smallest phones: keep all six labels inside the screen
+@media (max-width: 340px) {
+  .mobile-nav .mobile-nav__item span {
+    font-size: 10px;
   }
 }

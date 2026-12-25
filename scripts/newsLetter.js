@@ -29,15 +29,26 @@ async function handleSubscription(e) {
   setButtonState(submitButton, "loading", "Subscribing...");
 
   try {
-    await fetch(SCRIPT_URL, {
+    if (!SCRIPT_URL) {
+      throw new Error("APP_SCRIPT_URL is not set");
+    }
+
+    // Don't use mode: "no-cors" here: it hides the response, so a failed
+    // signup would look like a success
+    const response = await fetch(SCRIPT_URL, {
       method: "POST",
-      mode: "no-cors",
       headers: { "Content-Type": "text/plain" },
       body: JSON.stringify({ email }),
     });
+
+    if (!response.ok) {
+      throw new Error(`Newsletter script returned status: ${response.status}`);
+    }
+
     emailInput.value = "";
     setButtonState(submitButton, "success", "Subscribed!");
-  } catch {
+  } catch (error) {
+    console.error("Subscription failed:", error);
     setButtonState(submitButton, "error", "Try again");
   } finally {
     emailInput.disabled = false;

@@ -56,7 +56,7 @@ const translations = {
     successMsg: "Thank you for your message. We'll get back to you soon.",
     popClose: "Close",
     errorTitle: "Error",
-    errorMsg: "Thank you for your message. We'll get back to you soon.",
+    errorMsg: "Something went wrong. Please try again later.",
 
     // Fotter
     footerNav: "Navigation",

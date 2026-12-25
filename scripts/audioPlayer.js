@@ -121,7 +121,9 @@ progressBar.addEventListener("input", () => {
 progressBar.addEventListener("click", (e) => {
   if (isFinite(audioPlayer.duration)) {
     const rect = progressBar.getBoundingClientRect();
-    const clickPosition = (e.clientX - rect.left) / rect.width;
+    const fromLeft = (e.clientX - rect.left) / rect.width;
+    // In Arabic the bar fills from right to left
+    const clickPosition = isRTL() ? 1 - fromLeft : fromLeft;
     audioPlayer.currentTime = Math.max(
       0,
       Math.min(clickPosition * audioPlayer.duration, audioPlayer.duration),
