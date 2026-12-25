@@ -21,6 +21,7 @@
 
 - **250+ Reciters** — Browse and search a wide catalog of trusted Quran reciters
 - **Multiple Rewayat** — Select from different narration styles (Rewaya) per reciter
+- **Quran Reader** — Read all 604 pages, with each verse highlighted as it is recited (Hafs recitations), or tap a verse to hear it
 - **Full Audio Player** — Play/Pause, skip ±10s, progress bar, mute, loop, and next/previous surah controls
 - **Download Surahs** — Download any recitation directly to your device
 - **Multilingual** — Full Arabic and English UI support with RTL layout for Arabic
@@ -58,6 +59,7 @@ Al-Moanes/
 ├── scripts/
 │   ├── fetchRecitation.js   # Fetches reciters, narrations, and surahs from API
 │   ├── audioPlayer.js       # Audio player logic and controls
+│   ├── quranReader.js       # Quran pages and verse highlighting
 │   ├── translation.js       # i18n translation strings
 │   ├── languageSwitcher.js  # AR/EN language toggle
 │   ├── sideBar.js           # Desktop sidebar behavior

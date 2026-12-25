@@ -519,6 +519,11 @@ async function initializeData() {
   resetSurahSearch(true);
 
   surahData = await fetchSurahNames();
+
+  // Sync with quranReader.js
+  window.surahData = surahData;
+  window.dispatchEvent(new CustomEvent("surahNamesLoaded"));
+
   await fetchReciters();
 
   // Restore last user selection if available

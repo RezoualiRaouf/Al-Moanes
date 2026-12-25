@@ -26,6 +26,14 @@ const translations = {
     selectNarration: "Select Rewaya:",
     selectSurah: "Select Surah:",
 
+    // Quran reader
+    quranHeading: "Read the Quran",
+    quranDesc:
+      "Follow the recitation verse by verse, or tap a verse to hear it.",
+    quranSurah: "Surah",
+    quranPage: "Page",
+    quranFollow: "Follow recitation",
+
     // Conatct
     contactHeading: "Contribute",
     // contribute links
@@ -96,6 +104,13 @@ const translations = {
     selectReciter: "إختر قارئ",
     selectNarration: "إختر المصحف",
     selectSurah: "إختر السورة",
+
+    // Quran reader
+    quranHeading: "اقرأ القرآن",
+    quranDesc: "تابع التلاوة آية بآية، أو اضغط على آية لسماعها.",
+    quranSurah: "السورة",
+    quranPage: "الصفحة",
+    quranFollow: "متابعة التلاوة",
 
     // Contact
     contactHeading: "ساهم معنا",

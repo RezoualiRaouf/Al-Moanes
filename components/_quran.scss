@@ -1,0 +1,237 @@
+// Quran page reader
+
+.quran__section {
+  margin: 0 auto 150px;
+  padding: 0 16px;
+  max-width: 900px;
+  box-sizing: border-box;
+  scroll-margin-top: 24px;
+}
+
+.quran__card {
+  padding: 24px 16px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-lg);
+}
+
+.quran__heading {
+  margin-bottom: 8px;
+  color: var(--color-primary-dark);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 700;
+  text-align: center;
+}
+
+.quran__description {
+  margin-bottom: 24px;
+  color: var(--color-primary);
+  font-family: var(--font-cairo);
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: center;
+}
+
+// -- Controls --
+
+.quran__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px 16px;
+}
+
+.quran__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--color-primary-dark);
+  font-family: var(--font-cairo);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.quran__input {
+  height: 44px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 2px solid var(--color-accent-dark);
+  border-radius: 8px;
+  background: var(--color-accent-light);
+  color: var(--color-primary-dark);
+  font-family: var(--font-cairo);
+  font-size: 1rem; // Below 16px, iOS zooms in when the field is focused
+  font-weight: 600;
+}
+
+.quran__input--surah {
+  width: 190px;
+  cursor: pointer;
+}
+
+.quran__input--page {
+  width: 84px;
+}
+
+.quran__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border: 2px solid var(--color-accent-dark);
+  border-radius: 8px;
+  background: var(--color-accent-light);
+  color: var(--color-primary-dark);
+  font-family: var(--font-cairo);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-base);
+
+  &:hover:not(:disabled) {
+    background: var(--color-accent);
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  img,
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  &[aria-pressed="true"] {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-white);
+  }
+}
+
+.quran__status {
+  min-height: 1.6em;
+  margin: 16px 0;
+  color: var(--color-primary);
+  font-family: var(--font-cairo);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: center;
+}
+
+// -- Page --
+
+// The mushaf turns right to left in both languages, so the layout is fixed
+.quran__stage {
+  display: grid;
+  grid-template-areas:
+    "page page"
+    "next prev";
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  direction: ltr;
+  touch-action: pan-y pinch-zoom;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.quran__page {
+  position: relative;
+  grid-area: page;
+  justify-self: center;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 345 / 550;
+  border: 1px solid var(--color-accent-dark);
+  border-radius: 8px;
+  background: var(--color-cream);
+  overflow: hidden;
+}
+
+// Same box and scaling for both, so the verses line up with the text
+.quran__image,
+.quran__verses {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.quran__image {
+  object-fit: contain;
+}
+
+.quran__page--loading {
+  .quran__verses {
+    visibility: hidden;
+  }
+
+  // The delay avoids a flicker when the page is already downloaded
+  .quran__image {
+    opacity: 0.25;
+    transition: opacity 0.2s 0.15s;
+  }
+}
+
+#quranNextBtn {
+  grid-area: next;
+}
+
+#quranPrevBtn {
+  grid-area: prev;
+}
+
+.quran__verse {
+  fill: transparent;
+  cursor: pointer;
+  mix-blend-mode: multiply;
+  transition: fill var(--transition-fast);
+
+  &:hover {
+    fill: var(--color-accent-light);
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    stroke: var(--color-primary);
+    stroke-width: 2;
+  }
+
+  &--active,
+  &--active:hover {
+    fill: var(--color-accent);
+  }
+}
+
+@media (min-width: 769px) {
+  .quran__card {
+    padding: 34px;
+  }
+
+  .quran__stage {
+    grid-template-areas: "next page prev";
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+  }
+
+  .quran__stage .quran__btn {
+    padding: 0;
+  }
+
+  // Fit the whole page on screen where possible
+  .quran__page {
+    max-width: clamp(400px, (100vh - 140px) * 0.627, 520px);
+  }
+}
