@@ -273,6 +273,62 @@
 
         </section>
 
+        <!-- QURAN SECTION -->
+        <section id="quran" class="quran__section" aria-labelledby="quran-heading">
+          <div class="quran__card">
+            <h2 class="quran__heading" id="quran-heading" data-i18n="quranHeading">
+              Read the Quran
+            </h2>
+            <p class="quran__description" data-i18n="quranDesc">
+              Follow the recitation verse by verse, or tap a verse to hear it.
+            </p>
+
+            <div class="quran__controls">
+              <label class="quran__field">
+                <span data-i18n="quranSurah">Surah</span>
+                <select id="quranSurahSelect" class="quran__input quran__input--surah" disabled></select>
+              </label>
+              <label class="quran__field">
+                <span data-i18n="quranPage">Page</span>
+                <input
+                  type="number"
+                  id="quranPageInput"
+                  class="quran__input quran__input--page"
+                  min="1"
+                  max="604"
+                  value="1"
+                  inputmode="numeric"
+                />
+              </label>
+              <button type="button" id="quranPlayBtn" class="quran__btn" aria-label="Play">
+                <img id="quranPlayIcon" src="/assets/play-audio.svg" alt="" />
+              </button>
+              <button type="button" id="quranFollowBtn" class="quran__btn" aria-pressed="true" data-i18n="quranFollow">
+                Follow recitation
+              </button>
+            </div>
+
+            <p class="quran__status" id="quranStatus" role="status"></p>
+
+            <div class="quran__stage" id="quranStage" tabindex="-1">
+              <button type="button" id="quranNextBtn" class="quran__btn" aria-label="Next page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 5l-7 7 7 7" />
+                </svg>
+              </button>
+              <div class="quran__page" id="quranPage">
+                <img id="quranPageImage" class="quran__image" alt="" />
+                <svg id="quranVerses" class="quran__verses" role="group" aria-label="Verses on this page"></svg>
+              </div>
+              <button type="button" id="quranPrevBtn" class="quran__btn" aria-label="Previous page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
         <!-- Contact Section -->
         <section class="contact__section" id="contact">
           <div class="contact__container">
@@ -890,6 +946,7 @@
     <script src="./scripts/mobileNav.js" defer></script>
     <script src="./scripts/fetchReciation.js" type="module" defer></script>
     <script src="./scripts/audioPlayer.js" type="module" defer></script>
+    <script src="./scripts/quranReader.js" type="module" defer></script>
     <script src="./scripts/contactForm.js" type="module" defer></script>
     <script src="./scripts/newsLetter.js" type="module" defer></script>
   </body>
